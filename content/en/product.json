@@ -183,19 +183,19 @@
         "supportedPlatforms": [
           {
             "os": "iOS",
-            "version": "26"
+            "version": "27.0"
           },
           {
             "os": "iPadOS",
-            "version": "26"
+            "version": "27.0"
           },
           {
             "os": "visionOS",
-            "version": "26"
+            "version": "27.0"
           },
           {
             "os": "macOS",
-            "version": "26(Tahoe)"
+            "version": "27.0(Golden Gate)"
           }
         ],
         "supportPage": "./product/simpleeditorx",

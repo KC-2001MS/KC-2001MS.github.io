@@ -19,10 +19,10 @@ appId: "6477782786"
 ## 対応プラットフォーム
 | OS | バージョン |
 | ---- | ---- |
-| iOS | 26 ~ |
-| iPadOS | 26 ~ |
-| visionOS | 26 ~ |
-| macOS | 26(Tahoe) ~ |
+| iOS | 27.0 ~ |
+| iPadOS | 27.0 ~ |
+| visionOS | 27.0 ~ |
+| macOS | 27.0(Golden Gate) ~ |
 
 ## プライバシーポリシー
 詳細は[プライバシーポリシー](/privacy)をご覧ください。
