@@ -26,10 +26,10 @@ Registered text can be inserted.
 ## Supported Platforms
 | OS | Version |
 | ---- | ---- |
-| iOS | 26 ~ |
-| iPadOS | 26 ~ |
-| visionOS | 26 ~ |
-| macOS | 26(Tahoe) ~ |
+| iOS | 27.0 ~ |
+| iPadOS | 27.0 ~ |
+| visionOS | 27.0 ~ |
+| macOS | 27.0(Golden Gate) ~ |
 
 ## Privacy Policy
 Please see our [Privacy Policy](/en/privacy) for more details.
