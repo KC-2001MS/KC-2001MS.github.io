@@ -72,7 +72,7 @@ export default function Error404() {
           <p className={styles.goalSubtitle}>このページは存在しません。<br />このページは作られていないようです。URLが正しいかどうかを確認してください。</p>
         </div>
         <div id={styles.language}>
-          言語 : <a id={styles.languageItem} href="./en">English</a>
+          言語 : <a id={styles.languageItem} href="./en" lang="en" hrefLang="en">English</a>
         </div>
       </main>
     );

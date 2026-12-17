@@ -3,6 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 import { Metadata } from "next";
 import DonationSection from "@/components/DonationSection";
+import ReadingProgress from "@/components/ReadingProgress";
 import { notFound } from "next/navigation";
 import { EMPTY_SLUG, getStaticSlugs, markdownToHtml } from "@/lib/markdown";
 
@@ -98,6 +99,7 @@ export default async function NewsroomDetail({ params }: NewsroomDetailPageProps
       <div id="maincard">
         {/* 記事の本文（Safariのリーダー表示などが本文として認識できるよう article にする） */}
         <article className="card markdown" dangerouslySetInnerHTML={{ __html: content }} />
+        <ReadingProgress />
         <DonationSection />
       </div>
     </main>
