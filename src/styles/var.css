@@ -36,6 +36,14 @@
     --surfaceBorder: 1px solid color-mix(in srgb, currentColor 10%, transparent);
 }
 
+/* カード・表・コードブロックの角を、iOSのアイコンと同じようななめらかな曲線にする（Safari 27.3以降など） */
+/* この曲線は同じ半径の円より角が締まって見えるため、対応しているブラウザでは半径を1.5倍にして丸みをそろえる */
+@supports (corner-shape: squircle) {
+    :root {
+        --cornerRadius: 24px;
+        --cornerShape: squircle;
+    }
+}
 @media (prefers-color-scheme: dark) {
     :root {
         --linkNotVisited: rgb(119, 128, 254);

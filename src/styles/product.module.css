@@ -24,6 +24,7 @@
     flex-direction: column;
     padding: 20px;
     border-radius: var(--cornerRadius);
+    corner-shape: var(--cornerShape, round);
     background-color: var(--surfaceBackground);
     border: var(--surfaceBorder);
 }

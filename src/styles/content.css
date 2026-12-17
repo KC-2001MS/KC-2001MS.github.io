@@ -54,6 +54,7 @@ table {
     border-spacing: 0;
     border: var(--surfaceBorder);
     border-radius: var(--cornerRadius);
+    corner-shape: var(--cornerShape, round);
 }
 
 th,
@@ -86,6 +87,7 @@ pre {
     padding: 0;
     overflow: hidden;
     border-radius: var(--cornerRadius);
+    corner-shape: var(--cornerShape, round);
     background-color: var(--surfaceBackground);
     border: var(--surfaceBorder);
 }
@@ -154,6 +156,42 @@ pre.hasCopyButton>code {
 /* 本文の読みやすさ */
 #maincard {
     line-height: 1.8;
+}
+
+/* 日本語のページの文字組み */
+:root:lang(ja) {
+    /* 和文と英字・数字のあいだに、ブラウザが少しだけ空きを入れる（「Apple製品」のeと製のあいだなど） */
+    /* 記事では空白を入れずに書いているため、ここでまとめて読みやすくする（Safari 18.4以降。空白がある所には足さない） */
+    text-autospace: normal;
+    /* 行頭に小書きの「ゃ」「ッ」や長音の「ー」が来ないよう、禁則を厳しめにする */
+    line-break: strict;
+}
+
+/* コードは等幅で桁をそろえて読むため、日本語のコメントがあっても空きを入れない */
+:lang(ja) code,
+:lang(ja) pre,
+:lang(ja) kbd,
+:lang(ja) samp {
+    text-autospace: no-autospace;
+}
+
+/* 本文の段落：最後の行が1〜2文字（日本語）や1語（英語）だけにならないよう、段落全体で改行位置を整える */
+.markdown p,
+.markdown li {
+    text-wrap: pretty;
+}
+
+/* 英語のページの本文：狭い画面で行末がでこぼこにならないよう、長い単語だけハイフンで分ける */
+/* 6文字以上の単語を、前後に3文字以上残せる位置でだけ分ける（短い単語や読みにくい分け方を避ける） */
+:lang(en) .markdown p,
+:lang(en) .markdown li {
+    hyphens: auto;
+    hyphenate-limit-chars: 6 3 3;
+}
+
+/* 文中のコードは、ハイフンで分けると名前が変わって見えるため分けない */
+:lang(en) .markdown code {
+    hyphens: manual;
 }
 
 /* コードと表は行間を詰める */
@@ -318,4 +356,57 @@ pre.hasCopyButton>code {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+}
+
+/* 記事の読み進み具合を示す画面上端のバー（ReadingProgressで記事の後ろに置く） */
+/* 記事（.markdown）が画面を覆い始めてから、記事の下端が画面の下端に来るまでの割合を、スクロールに連動して横幅で示す */
+/* JavaScriptは使わず、スクロール連動アニメーションに対応したブラウザ（Safari 26以降など）だけで表示する */
+.readingProgress {
+    display: none;
+}
+
+@supports (animation-timeline: view()) {
+    /* 記事とバーは兄弟要素のため、共通の親で記事のタイムライン名を使えるようにする */
+    #maincard:has(> .readingProgress) {
+        timeline-scope: --article;
+    }
+
+    #maincard:has(> .readingProgress) > .markdown {
+        view-timeline: --article block;
+    }
+
+    .readingProgress {
+        display: block;
+        position: fixed;
+        /* ホーム画面のWebアプリでは画面上端がステータスバーの下にあるため、その分下げる */
+        top: env(safe-area-inset-top, 0px);
+        left: 0;
+        right: 0;
+        z-index: 10;
+        height: 3px;
+        background-color: var(--linkNotVisited);
+        transform-origin: 0 50%;
+        pointer-events: none;
+        animation: readingProgress linear both;
+        animation-timeline: --article;
+        animation-range: contain 0% contain 100%;
+    }
+
+    /* 「視差効果を減らす」の設定ではアニメーションの長さが0.01msに縮められる（accessibility.css）が、 */
+    /* このバーは時間ではなくスクロール量で動くため、長さを元に戻す */
+    @media (prefers-reduced-motion: reduce) {
+        .readingProgress {
+            animation-duration: auto !important;
+        }
+    }
+}
+
+@keyframes readingProgress {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
 }

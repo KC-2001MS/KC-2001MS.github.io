@@ -45,6 +45,8 @@ export const metadata: Metadata = {
       en: "https://iroiro.dev/en/",
     },
   },
+  // ホーム画面に追加したときのWebアプリの設定（src/lib/webManifest.ts）
+  manifest: "/en/manifest.webmanifest",
   icons: [
     { rel: 'icon', url: 'https://iroiro.dev/favicon.ico' },
     { rel: 'apple-touch-icon', url: 'https://iroiro.dev/apple-touch-icon.png' },
