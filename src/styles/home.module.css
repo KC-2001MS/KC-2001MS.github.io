@@ -58,6 +58,8 @@
 
 #goalTitle {
     margin: 0;
+    /* 折り返すときは、行の長さがそろうようにする */
+    text-wrap: balance;
     font-size: clamp(calc(2.5rem * var(--remScale)), 6vw, calc(4.5rem * var(--remScale)));
     font-weight: bold;
     line-height: 1.2;
@@ -83,7 +85,6 @@
     color: var(--defaultWhite);
     border-radius: 10px;
     background-color: var(--glassBackground);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
     backdrop-filter: blur(12px) saturate(140%);
     border: var(--glassBorder);
 }
@@ -151,7 +152,6 @@
 :global(body):has(#backgroundImage) :global(footer) {
     background-color: var(--glassBackground);
     /* 変数を使うとビルド時に接頭辞なしの指定が消えるため、値を直接書く */
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
     backdrop-filter: blur(12px) saturate(140%);
     text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
 }
@@ -203,7 +203,6 @@
     #language,
     :global(body):has(#backgroundImage) :global(header),
     :global(body):has(#backgroundImage) :global(footer) {
-        -webkit-backdrop-filter: none;
         backdrop-filter: none;
     }
 }

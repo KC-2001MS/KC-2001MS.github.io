@@ -1,6 +1,9 @@
 @charset "utf-8";
 
 :root {
+    /* ライト・ダークの両方に対応していることを宣言する（スクロールバーやフォーム部品もモードに合わせて描かれる） */
+    /* Safari 27.3のAdaptive Dark Modeは、color-schemeを宣言していない明るいページを自動で暗く変換するため */
+    color-scheme: light dark;
     --defaultBlack: rgb(25, 25, 25, 1);
     --defaultWhite: rgb(230, 230, 230, 1);
     --erDark: rgb(55, 55, 55, 1);
