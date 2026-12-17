@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from 'next/script';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -9,6 +9,12 @@ import "@styles/var.css";
 import "@styles/foundation.css";
 import "@styles/content.css";
 import "@styles/accessibility.css";
+
+// ライト・ダークの両方に対応していることをブラウザに伝える（<meta name="color-scheme" content="light dark">）
+// Safari 27.3のAdaptive Dark Modeは、これを宣言していない明るいページを自動で暗く変換するため
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+};
 
 export const metadata: Metadata = {
   title: "【SwiftUIアプリ開発】いろいろポートフォリオ",

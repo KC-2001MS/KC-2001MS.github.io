@@ -9,6 +9,8 @@
     font-feature-settings: "palt";
     letter-spacing: 0.02em;
     line-height: 1.4;
+    /* 折り返すときは、最後の行だけが極端に短くならないよう、行の長さをそろえる */
+    text-wrap: balance;
 }
 
 .card>h1 {
@@ -158,6 +160,12 @@ pre.hasCopyButton>code {
 #maincard pre,
 #maincard table {
     line-height: 1.5;
+}
+
+/* Markdownの記事はarticleの中にあるため、h1にブラウザ既定の余白（0.83em）が付いていた */
+/* Safari 26.2などでこの既定スタイルがなくなり余白が狭くなったため、以前と同じ余白を指定する */
+.markdown>h1 {
+    margin: 0.83em 0;
 }
 
 /* Markdownの本文の見出しは上を広く・下を狭くして、続く内容とのまとまりを示す */
